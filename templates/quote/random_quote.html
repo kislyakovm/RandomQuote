@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Случайная цитата{% endblock %}
+{% block content %}
+  <h1>Случайная цитата</h1>
+  {% if not quote %}
+    <p>Пока нет цитат. <a href="{% url 'quote:add' %}">Добавьте первую цитату</a>.</p>
+  {% else %}
+    <div class="quote-text">“{{ quote.text }}”</div>
+    <p class="muted">— {{ quote.source }}</p>
+    <p class="muted">Просмотры: {{ quote.views }} | ❤ {{ quote.likes }} · 👎 {{ quote.dislikes }}</p>
+    <div class="actions">
+      <form method="post" action="">
+        {% csrf_token %}
+        <input type="hidden" name="quote_id" value="{{ quote.id }}">
+        <input type="hidden" name="action" value="like">
+        <button type="submit">Лайк</button>
+      </form>
+      <form method="post" action="">
+        {% csrf_token %}
+        <input type="hidden" name="quote_id" value="{{ quote.id }}">
+        <input type="hidden" name="action" value="dislike">
+        <button type="submit">Дизлайк</button>
+      </form>
+      <a href="{% url 'quote:home' %}"><button type="button">Показать другую</button></a>
+    </div>
+  {% endif %}
+{% endblock %}

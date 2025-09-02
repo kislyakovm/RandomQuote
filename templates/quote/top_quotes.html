@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Топ-10 цитат{% endblock %}
+{% block content %}
+  <h1>Топ-10 цитат по лайкам</h1>
+  {% if not quotes %}
+    <p>Пока нет цитат для отображения.</p>
+  {% else %}
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Цитата</th>
+          <th>Источник</th>
+          <th>Лайки</th>
+          <th>Дизлайки</th>
+          <th>Просмотры</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for q in quotes %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ q.text|truncatechars:100 }}</td>
+            <td>{{ q.source }}</td>
+            <td>{{ q.likes }}</td>
+            <td>{{ q.dislikes }}</td>
+            <td>{{ q.views }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

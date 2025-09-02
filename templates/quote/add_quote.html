@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Добавить цитату{% endblock %}
+{% block content %}
+  <h1>Добавить цитату</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="errorlist">{{ form.non_field_errors }}</div>
+    {% endif %}
+    <div class="grid">
+      <div class="field">
+        <label for="id_text">{{ form.text.label }}</label>
+        {{ form.text }}
+        {{ form.text.errors }}
+      </div>
+      <div class="field">
+        <label for="id_source">{{ form.source.label }}</label>
+        {{ form.source }}
+        {{ form.source.errors }}
+      </div>
+      <div class="field">
+        <label for="id_weight">{{ form.weight.label }}</label>
+        {{ form.weight }}
+        {{ form.weight.errors }}
+      </div>
+    </div>
+    <div class="actions" style="margin-top: 16px;">
+      <button type="submit">Сохранить</button>
+      <a href="{% url 'quote:home' %}"><button type="button">Отмена</button></a>
+    </div>
+  </form>
+{% endblock %}
